@@ -38,9 +38,10 @@ document.addEventListener("DOMContentLoaded", () => {
     // Refresh the footer stats (char/word counter and time to read)
     function updateStats() {
         const words = countWords();
+        const chars = editor.value.length;
         charCountBtn.textContent = showWords
-            ? `${words} words`
-            : `${editor.value.length} chars`;
+            ? `${words} ${words === 1 ? "word" : "words"}`
+            : `${chars} ${chars === 1 ? "char" : "chars"}`;
         ttrBtn.textContent = formatTtr(Math.round((words / 200) * 60));
     }
 
@@ -240,8 +241,23 @@ document.addEventListener("DOMContentLoaded", () => {
     const footer = document.getElementById("footer");
     const menuBtn = document.getElementById("menuBtn");
     const actions = document.getElementById("actions");
+    const actionsInner = document.getElementById("actionsInner");
+
+    // Switch actions to a vertical menu whenever they don't fit horizontally
+    function updateActionsLayout() {
+        footer.dataset.vertical = "false";
+        const available = footer.clientWidth - menuBtn.offsetWidth;
+        footer.dataset.vertical = actionsInner.scrollWidth > available ? "true" : "false";
+    }
+
+    new ResizeObserver(updateActionsLayout).observe(footer);
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(updateActionsLayout);
+    }
+    updateActionsLayout();
 
     function setActionsOpen(open) {
+        if (open) updateActionsLayout();
         footer.dataset.open = String(open);
         menuBtn.setAttribute("aria-expanded", String(open));
         actions.inert = !open;

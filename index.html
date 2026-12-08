@@ -45,7 +45,8 @@
       --top-end: 3.75rem;
       --bottom-solid: 2.5rem;
       --bottom-end: 3.75rem;
-      --bar-alpha: 0.07; /* how much text still shows through behind the bars */
+      --bar-alpha: 0.07;
+      /* how much text still shows through behind the bars */
     }
 
     @media (pointer: coarse) {
@@ -147,10 +148,311 @@
       pointer-events: auto;
     }
 
+    /* Switch actions to a vertical menu above the footer whenever they don't fit horizontally */
+    #footer[data-vertical="true"] #actions {
+      position: absolute;
+      bottom: 100%;
+      right: 0;
+      left: auto;
+      width: max-content;
+      max-width: 100%;
+      height: auto;
+      max-height: 0;
+      transform: translateY(0.25rem);
+      overflow: hidden;
+      background: rgba(37, 46, 59, 0.95);
+      border-radius: 0.25rem;
+      transition: max-height 0.25s ease-in-out, opacity 0.25s ease-in-out,
+        transform 0.25s ease-in-out;
+    }
+
+    #footer[data-vertical="true"][data-open="true"] #actions {
+      max-width: 100%;
+      max-height: 12rem;
+      transform: translateY(0);
+    }
+
+    #footer[data-vertical="true"] #actionsInner {
+      flex-direction: column;
+      align-items: stretch;
+      width: 100%;
+      height: auto;
+      padding: 0.125rem 0;
+    }
+
+    #footer[data-vertical="true"] #actionsInner>span {
+      display: none;
+    }
+
+    #footer[data-vertical="true"] #actionsInner button,
+    #footer[data-vertical="true"] #actionsInner a {
+      display: block;
+      width: 100%;
+      height: auto;
+      padding: 0.25rem 0.25rem;
+      text-align: right;
+      line-height: 1.25;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ---------- Narrow viewports (200px, 125px, 75px down to 30px) ---------- */
+
+    @media (max-width: 200px) {
+      body.px-3 {
+        padding-left: 4px;
+        padding-right: 4px;
+      }
+
+      header.left-3 {
+        left: 4px;
+        right: 4px;
+        height: 2rem;
+      }
+
+      #logo-header {
+        max-width: 0.9rem;
+      }
+
+      #filename {
+        font-size: 0.8rem;
+        padding-left: 0.25rem;
+      }
+
+      #lastSaved {
+        font-size: 0.65rem;
+        padding-left: 0.5rem;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        background: linear-gradient(to right, transparent, rgba(37, 46, 59, 0.95) 0.4rem);
+      }
+
+      div.editor-container {
+        left: 4px;
+        right: 4px;
+        --top-solid: 1.75rem;
+        --top-end: 2.5rem;
+        --bottom-solid: 1.5rem;
+        --bottom-end: 2.25rem;
+      }
+
+      #editor {
+        font-size: 0.8rem;
+        line-height: 1.2rem;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+      }
+
+      #footer {
+        left: 4px;
+        right: 4px;
+        margin-bottom: 2px;
+        min-height: 1.5rem;
+        font-size: 0.7rem;
+      }
+
+      #footer .stats {
+        position: static;
+        flex: 1 1 0%;
+        min-width: 0;
+        height: 1.5rem;
+        overflow: hidden;
+      }
+
+      #charCountBtn {
+        padding-right: 0.35rem;
+      }
+
+      #ttrBtn {
+        padding-left: 0.35rem;
+        padding-right: 0.25rem;
+      }
+
+      #menuBtn {
+        height: 1.5rem;
+        padding-left: 0.25rem;
+        padding-right: 0;
+        letter-spacing: 0.05em;
+        flex-shrink: 0;
+      }
+
+
+      #footer[data-vertical="true"] #actionsInner button,
+      #footer[data-vertical="true"] #actionsInner a {
+        padding: 0.2rem 0.125rem;
+        font-size: 0.7rem;
+      }
+    }
+
+    @media (max-width: 125px) {
+      body.px-3 {
+        padding-left: 2px;
+        padding-right: 2px;
+      }
+
+      header.left-3 {
+        left: 2px;
+        right: 2px;
+        height: 1.5rem;
+      }
+
+      #logo-header {
+        max-width: 0.65rem;
+      }
+
+      #filename {
+        font-size: 0.625rem;
+        padding-left: 0.2rem;
+      }
+
+      #lastSaved {
+        font-size: 0.55rem;
+        padding-left: 0.35rem;
+        background: linear-gradient(to right, transparent, rgba(37, 46, 59, 0.95) 0.3rem);
+      }
+
+      div.editor-container {
+        left: 2px;
+        right: 2px;
+        --top-solid: 1.35rem;
+        --top-end: 1.9rem;
+        --bottom-solid: 1.15rem;
+        --bottom-end: 1.7rem;
+      }
+
+      #editor {
+        font-size: 0.625rem;
+        line-height: 0.9rem;
+      }
+
+      #footer {
+        left: 2px;
+        right: 2px;
+        min-height: 1.25rem;
+        font-size: 0.55rem;
+      }
+
+      #footer .stats {
+        height: 1.25rem;
+      }
+
+      #footer .stats>span {
+        display: none;
+      }
+
+      #charCountBtn {
+        padding-right: 0.25rem;
+      }
+
+      #menuBtn {
+        height: 1.25rem;
+        font-size: 0.55rem;
+        letter-spacing: 0.03em;
+      }
+
+      #footer[data-vertical="true"] #actionsInner button,
+      #footer[data-vertical="true"] #actionsInner a {
+        padding: 0.15rem 0.1rem;
+        font-size: 0.55rem;
+      }
+    }
+
+    @media (max-width: 75px) {
+      body.px-3 {
+        padding-left: 1px;
+        padding-right: 1px;
+      }
+
+      header.left-3 {
+        left: 1px;
+        right: 1px;
+        height: 1.125rem;
+      }
+
+      #logo-header {
+        display: none;
+      }
+
+      #filename {
+        font-size: 0.45rem;
+        line-height: 1.2;
+        padding: 0;
+      }
+
+      #lastSaved {
+        font-size: 0.375rem;
+        padding-left: 0.25rem;
+        background: linear-gradient(to right, transparent, rgba(37, 46, 59, 0.95) 0.2rem);
+      }
+
+      div.editor-container {
+        left: 1px;
+        right: 1px;
+        --top-solid: 1rem;
+        --top-end: 1.4rem;
+        --bottom-solid: 0.9rem;
+        --bottom-end: 1.3rem;
+      }
+
+      #editor {
+        font-size: 0.45rem;
+        line-height: 0.65rem;
+        padding-left: 0;
+        padding-right: 0;
+      }
+
+      #footer {
+        left: 1px;
+        right: 1px;
+        margin-bottom: 1px;
+        min-height: 1rem;
+        font-size: 0.45rem;
+      }
+
+      #footer .stats {
+        display: none;
+      }
+
+      #menuBtn {
+        height: 1rem;
+        padding-left: 0;
+        letter-spacing: 0;
+        font-size: 0.45rem;
+        line-height: 1rem;
+      }
+
+      #footer[data-vertical="true"] #actions {
+        transform: translateY(0.15rem);
+        border-radius: 0.125rem;
+      }
+
+      #footer[data-vertical="true"] #actionsInner {
+        padding: 1px 0;
+      }
+
+
+      #footer[data-vertical="true"] #actionsInner button,
+      #footer[data-vertical="true"] #actionsInner a {
+        padding: 2px 0;
+        font-size: 0.4rem;
+        line-height: 1.2;
+      }
+    }
+
+    @media (max-width: 200px) and (pointer: coarse) {
+      div.editor-container {
+        --bottom-solid: 0rem;
+        --bottom-end: 1.25rem;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
 
       #footer .stats,
-      #actions {
+
+      #actions,
+      #footer[data-vertical="true"] #actions {
         transition: none;
       }
     }
