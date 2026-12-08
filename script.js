@@ -279,7 +279,7 @@ document.addEventListener("DOMContentLoaded", () => {
         URL.revokeObjectURL(url);
     }
 
-    // Open one or more .txt files into tabs
+    // Open one or more .txt files into new tabs
     function openFile() {
         const fileInput = document.createElement("input");
         fileInput.type = "file";
@@ -289,34 +289,22 @@ document.addEventListener("DOMContentLoaded", () => {
             const files = Array.from(event.target.files || []);
             if (files.length === 0) return;
 
-            files.forEach((file, index) => {
+            files.forEach((file) => {
                 const reader = new FileReader();
                 reader.onload = function (e) {
                     const name = file.name.replace(/\.txt$/i, "").substring(0, 50);
-                    const isCurrentEmpty =
-                        index === 0 && editor.value === "" && !isFilenameManual;
-
-                    if (isCurrentEmpty) {
-                        editor.value = e.target.result;
-                        filenameInput.value = name;
-                        isFilenameManual = true;
-                        updateStats();
-                        saveContent();
-                        renderTabs();
-                    } else {
-                        saveContent(true);
-                        const newTab = createTabData({
-                            content: e.target.result,
-                            filename: name,
-                            isFilenameManual: true,
-                        });
-                        tabs.push(newTab);
-                        activeTabId = newTab.id;
-                        persistTabs();
-                        loadTabIntoEditor(newTab);
-                        renderTabs();
-                        showSavingStatus();
-                    }
+                    saveContent(true);
+                    const newTab = createTabData({
+                        content: e.target.result,
+                        filename: name,
+                        isFilenameManual: true,
+                    });
+                    tabs.push(newTab);
+                    activeTabId = newTab.id;
+                    persistTabs();
+                    loadTabIntoEditor(newTab);
+                    renderTabs();
+                    showSavingStatus();
                 };
                 reader.readAsText(file);
             });
