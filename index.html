@@ -25,12 +25,6 @@
       height: 100dvh;
     }
 
-    @media (max-width: 400px) {
-      header h1 {
-        display: none;
-      }
-    }
-
     @media (max-width: 300px) {
       * {
         font-size: 0.8rem;
@@ -77,6 +71,11 @@
       background: linear-gradient(to right, transparent, rgba(37, 46, 59, 0.95) 1.25rem);
     }
 
+    #lastSaved[data-saved="true"][data-saving="false"] #savedIcon,
+    #lastSaved[data-saving="true"] #savingIcon {
+      display: block;
+    }
+
     #editor::-webkit-scrollbar {
       width: 0;
       height: 0;
@@ -102,100 +101,6 @@
       opacity: 1;
     }
 
-    /* ---------- Footer: stats + actions ---------- */
-
-    /* Stats (bottom left) fade out while the actions are open */
-    #footer .stats {
-      transition: opacity 0.3s ease-in-out;
-    }
-
-    #footer[data-open="true"] .stats {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    /* Ellipsis stays lit while the actions are open */
-    #menuBtn[aria-expanded="true"] {
-      color: #e3cda4;
-    }
-
-    /* Actions slide in to the left of the ellipsis; scroll horizontally if they don't fit */
-    #actions {
-      background: linear-gradient(to right, transparent, rgba(37, 46, 59, 0.95) 1.25rem);
-      height: 2rem;
-      min-width: 0;
-      max-width: 0;
-      opacity: 0;
-      transform: translateX(0.5rem);
-      pointer-events: none;
-      overflow-x: auto;
-      overflow-y: hidden;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-      transition: max-width 0.3s ease-in-out, opacity 0.3s ease-in-out,
-        transform 0.3s ease-in-out;
-    }
-
-    #actions::-webkit-scrollbar {
-      width: 0;
-      height: 0;
-    }
-
-    #footer[data-open="true"] #actions {
-      max-width: 40rem;
-      opacity: 1;
-      transform: translateX(0);
-      pointer-events: auto;
-    }
-
-    /* Switch actions to a vertical menu above the footer whenever they don't fit horizontally */
-    #footer[data-vertical="true"] #actions {
-      position: absolute;
-      bottom: 100%;
-      right: 0;
-      left: auto;
-      width: max-content;
-      max-width: 100%;
-      height: auto;
-      max-height: 0;
-      transform: translateY(0.25rem);
-      overflow: hidden;
-      background: rgba(37, 46, 59, 0.95);
-      border-radius: 0.25rem;
-      transition: max-height 0.25s ease-in-out, opacity 0.25s ease-in-out,
-        transform 0.25s ease-in-out;
-    }
-
-    #footer[data-vertical="true"][data-open="true"] #actions {
-      max-width: 100%;
-      max-height: 12rem;
-      transform: translateY(0);
-    }
-
-    #footer[data-vertical="true"] #actionsInner {
-      flex-direction: column;
-      align-items: stretch;
-      width: 100%;
-      height: auto;
-      padding: 0.125rem 0;
-    }
-
-    #footer[data-vertical="true"] #actionsInner>span {
-      display: none;
-    }
-
-    #footer[data-vertical="true"] #actionsInner button,
-    #footer[data-vertical="true"] #actionsInner a {
-      display: block;
-      width: 100%;
-      height: auto;
-      padding: 0.25rem 0.25rem;
-      text-align: right;
-      line-height: 1.25;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
     /* ---------- Narrow viewports (200px, 125px, 75px down to 30px) ---------- */
 
     @media (max-width: 200px) {
@@ -210,13 +115,8 @@
         height: 2rem;
       }
 
-      #logo-header {
-        max-width: 0.9rem;
-      }
-
       #filename {
         font-size: 0.8rem;
-        padding-left: 0.25rem;
       }
 
       #lastSaved {
@@ -268,21 +168,6 @@
         padding-left: 0.35rem;
         padding-right: 0.25rem;
       }
-
-      #menuBtn {
-        height: 1.5rem;
-        padding-left: 0.25rem;
-        padding-right: 0;
-        letter-spacing: 0.05em;
-        flex-shrink: 0;
-      }
-
-
-      #footer[data-vertical="true"] #actionsInner button,
-      #footer[data-vertical="true"] #actionsInner a {
-        padding: 0.2rem 0.125rem;
-        font-size: 0.7rem;
-      }
     }
 
     @media (max-width: 125px) {
@@ -297,13 +182,8 @@
         height: 1.5rem;
       }
 
-      #logo-header {
-        max-width: 0.65rem;
-      }
-
       #filename {
         font-size: 0.625rem;
-        padding-left: 0.2rem;
       }
 
       #lastSaved {
@@ -344,18 +224,6 @@
       #charCountBtn {
         padding-right: 0.25rem;
       }
-
-      #menuBtn {
-        height: 1.25rem;
-        font-size: 0.55rem;
-        letter-spacing: 0.03em;
-      }
-
-      #footer[data-vertical="true"] #actionsInner button,
-      #footer[data-vertical="true"] #actionsInner a {
-        padding: 0.15rem 0.1rem;
-        font-size: 0.55rem;
-      }
     }
 
     @media (max-width: 75px) {
@@ -368,10 +236,6 @@
         left: 1px;
         right: 1px;
         height: 1.125rem;
-      }
-
-      #logo-header {
-        display: none;
       }
 
       #filename {
@@ -413,31 +277,6 @@
       #footer .stats {
         display: none;
       }
-
-      #menuBtn {
-        height: 1rem;
-        padding-left: 0;
-        letter-spacing: 0;
-        font-size: 0.45rem;
-        line-height: 1rem;
-      }
-
-      #footer[data-vertical="true"] #actions {
-        transform: translateY(0.15rem);
-        border-radius: 0.125rem;
-      }
-
-      #footer[data-vertical="true"] #actionsInner {
-        padding: 1px 0;
-      }
-
-
-      #footer[data-vertical="true"] #actionsInner button,
-      #footer[data-vertical="true"] #actionsInner a {
-        padding: 2px 0;
-        font-size: 0.4rem;
-        line-height: 1.2;
-      }
     }
 
     @media (max-width: 200px) and (pointer: coarse) {
@@ -447,12 +286,263 @@
       }
     }
 
+    /* ---------- Multi-tab left rail & collapsible bar ---------- */
+
+    #tabList {
+      position: absolute;
+      inset: 0;
+      --top-solid: 2.5rem;
+      --top-end: 3.75rem;
+      --bottom-solid: 2.5rem;
+      --bottom-end: 3.75rem;
+      --bar-alpha: 0.07;
+      padding: var(--top-end) 0.5rem var(--bottom-end) 0.75rem;
+      -webkit-mask-image: linear-gradient(to bottom,
+          rgba(0, 0, 0, var(--bar-alpha)) var(--top-solid),
+          #000 var(--top-end),
+          #000 calc(100% - var(--bottom-end)),
+          rgba(0, 0, 0, var(--bar-alpha)) calc(100% - var(--bottom-solid)));
+      mask-image: linear-gradient(to bottom,
+          rgba(0, 0, 0, var(--bar-alpha)) var(--top-solid),
+          #000 var(--top-end),
+          #000 calc(100% - var(--bottom-end)),
+          rgba(0, 0, 0, var(--bar-alpha)) calc(100% - var(--bottom-solid)));
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    #tabList::-webkit-scrollbar {
+      width: 0;
+      height: 0;
+    }
+
+    .tab-item {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      width: 100%;
+      padding: 0.3rem 0.25rem;
+      border-radius: 0.25rem;
+      color: #7e827a;
+      font-size: 1rem;
+      line-height: 1.5;
+      cursor: pointer;
+      transition: color 0.15s ease, text-shadow 0.2s ease;
+      text-align: left;
+      min-width: 0;
+      background: transparent;
+      border: 0;
+    }
+
+    .tab-item:hover,
+    .tab-item[data-active="true"] {
+      color: #e3cda4;
+    }
+
+    .tab-item:hover,
+    .tab-item:focus-within {
+      text-shadow: 0 0 12px rgba(227, 205, 164, 0.28);
+    }
+
+    .tab-item[data-active="true"]::before {
+      content: "";
+      width: 2px;
+      height: 0.9rem;
+      border-radius: 999px;
+      background-color: #e3cda4;
+      flex-shrink: 0;
+      opacity: 0.7;
+    }
+
+    .tab-label {
+      flex: 1 1 0%;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .tab-close {
+      flex-shrink: 0;
+      opacity: 0;
+      color: #7e827a;
+      font-size: 1.05rem;
+      line-height: 1;
+      padding: 0 0.15rem;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      transition: opacity 0.15s ease, color 0.15s ease;
+    }
+
+    .tab-item:hover .tab-close,
+    .tab-item:focus-within .tab-close,
+    .tab-item[data-active="true"] .tab-close {
+      opacity: 0.6;
+    }
+
+    .tab-close:hover {
+      opacity: 1 !important;
+      color: #e3cda4;
+    }
+
+    @media (pointer: coarse) {
+      .tab-close {
+        opacity: 0.6;
+      }
+    }
+
+    #tabsToggleBtn {
+      position: fixed;
+      top: 0;
+      left: 0.75rem;
+      height: 3rem;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      opacity: 0.28;
+      transition: opacity 0.2s ease, color 0.15s ease;
+    }
+
+    #tabsToggleBtn:hover,
+    #tabsToggleBtn:focus-visible {
+      opacity: 1;
+    }
+
+    #tabBar {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(-100%);
+      pointer-events: none;
+      transition: transform 0.22s ease-in-out, opacity 0.25s ease;
+    }
+
+    #tabBar[data-open="true"] {
+      transform: translateX(0);
+      pointer-events: auto;
+    }
+
+    @media (min-width: 1120px) {
+      #tabBackdrop {
+        display: none;
+      }
+
+      #tabBar {
+        width: clamp(148px, calc((100vw - 792px) / 2 - 8px), 220px);
+        padding: 0 0.5rem 0.75rem 0.75rem;
+        z-index: 20;
+        background: transparent;
+        opacity: 0.2;
+      }
+
+      #tabBar:hover,
+      #tabBar:focus-within {
+        opacity: 1;
+      }
+
+      #tabBar:hover .tab-item[data-active="true"],
+      #tabBar:focus-within .tab-item[data-active="true"] {
+        text-shadow: 0 0 12px rgba(227, 205, 164, 0.25);
+      }
+    }
+
+    @media (min-width: 1120px) and (pointer: coarse) {
+      #tabBar {
+        opacity: 0.55;
+      }
+
+      #tabsToggleBtn {
+        opacity: 0.55;
+      }
+    }
+
+    @media (max-width: 1119px) {
+      #tabList {
+        padding: var(--top-end) 0.75rem var(--bottom-end) 0.75rem;
+      }
+
+      #tabBar {
+        width: 210px;
+        max-width: 82vw;
+        padding: 0 0.75rem 0.75rem 0.75rem;
+        z-index: 30;
+        background: rgba(37, 46, 59, 0.96);
+        backdrop-filter: blur(8px);
+        border-right: 1px solid rgba(126, 130, 122, 0.15);
+      }
+
+      #tabBackdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 25;
+        background: rgba(0, 0, 0, 0.25);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.22s ease-in-out;
+      }
+
+      #tabBackdrop[data-open="true"] {
+        opacity: 1;
+        pointer-events: auto;
+      }
+    }
+
+    @media (max-width: 839px) {
+      header {
+        padding-left: 1.75rem;
+      }
+    }
+
+    @media (max-width: 200px) {
+      header {
+        padding-left: 1.15rem;
+      }
+
+      #tabsToggleBtn {
+        left: 4px;
+        height: 2rem;
+      }
+
+      #tabsToggleBtn svg {
+        width: 0.8rem;
+        height: 0.8rem;
+      }
+    }
+
+    @media (max-width: 125px) {
+      header {
+        padding-left: 0.95rem;
+      }
+
+      #tabsToggleBtn {
+        left: 2px;
+        height: 1.5rem;
+      }
+
+      #tabsToggleBtn svg {
+        width: 0.65rem;
+        height: 0.65rem;
+      }
+    }
+
+    @media (max-width: 75px) {
+      header {
+        padding-left: 0;
+      }
+
+      #tabsToggleBtn {
+        display: none;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
-
-      #footer .stats,
-
-      #actions,
-      #footer[data-vertical="true"] #actions {
+      #tabBar,
+      #tabBackdrop,
+      #tabsToggleBtn {
         transition: none;
       }
     }
@@ -460,21 +550,63 @@
 </head>
 
 <body class="relative bg-[#252e3b] text-[#e3cda4] max-w-[792px] mx-auto px-3">
+  <button id="tabsToggleBtn" type="button" aria-label="Toggle tabs" aria-expanded="false" aria-controls="tabBar"
+    class="bg-transparent border-0 p-0 cursor-pointer text-[#7e827a] hover:text-[#e3cda4] focus-visible:text-[#e3cda4] focus:outline-none">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+      <rect x="2" y="2.5" width="12" height="11" rx="1.5" />
+      <line x1="6" y1="2.5" x2="6" y2="13.5" />
+    </svg>
+  </button>
+  <div id="tabBackdrop" aria-hidden="true"></div>
+  <aside id="tabBar" data-open="false" aria-label="Open tabs">
+    <div class="relative z-10 h-12 flex items-center justify-between pl-6 pr-1 shrink-0">
+      <h1 class="text-[1rem] text-[#e3cda4] select-none m-0 font-normal">Noter</h1>
+      <button id="newTabBtn" type="button" title="New tab" aria-label="New tab"
+        class="bg-transparent border-0 p-0.5 flex items-center justify-center cursor-pointer text-[#7e827a] transition ease-in-out duration-100 hover:text-[#e3cda4] focus-visible:text-[#e3cda4] focus:outline-none">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <line x1="8" y1="3" x2="8" y2="13" />
+          <line x1="3" y1="8" x2="13" y2="8" />
+        </svg>
+      </button>
+    </div>
+    <ul id="tabList" class="overflow-y-auto flex flex-col gap-0.5 m-0 list-none"></ul>
+    <div class="relative z-10 mt-auto flex items-center justify-between pt-2 px-1 shrink-0 text-[#7e827a]">
+      <div class="flex items-center gap-3">
+        <button id="tabLoadBtn" type="button" title="Load file" aria-label="Load file"
+          class="bg-transparent border-0 p-0.5 flex items-center justify-center cursor-pointer text-[#7e827a] transition ease-in-out duration-100 hover:text-[#e3cda4] focus-visible:text-[#e3cda4] focus:outline-none">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12.5V4.5a1 1 0 0 1 1-1h3.2l1.3 1.5H13a1 1 0 0 1 1 1v6.5a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1Z" />
+          </svg>
+        </button>
+        <button id="tabDownloadBtn" type="button" title="Download file" aria-label="Download file"
+          class="bg-transparent border-0 p-0.5 flex items-center justify-center cursor-pointer text-[#7e827a] transition ease-in-out duration-100 hover:text-[#e3cda4] focus-visible:text-[#e3cda4] focus:outline-none">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 2.5v7.5" />
+            <path d="M5 7.5 8 10.5l3-3" />
+            <path d="M2.5 11.5v1.5a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-1.5" />
+          </svg>
+        </button>
+      </div>
+      <a href="https://github.com/GuiFrantz/noter" target="_blank" rel="noopener noreferrer" title="Gui Frantz on GitHub" aria-label="Gui Frantz on GitHub"
+        class="p-0.5 flex items-center justify-center text-[#7e827a] transition ease-in-out duration-100 hover:text-[#e3cda4] focus-visible:text-[#e3cda4] focus:outline-none">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor">
+          <path d="M8 1.5a6.5 6.5 0 0 0-2.05 12.67c.32.06.44-.14.44-.31v-1.1c-1.8.39-2.18-.87-2.18-.87-.29-.75-.72-.95-.72-.95-.59-.4.04-.39.04-.39.65.05.99.67.99.67.58.99 1.52.7 1.89.54.06-.42.23-.7.41-.86-1.44-.16-2.95-.72-2.95-3.2 0-.71.25-1.29.67-1.74-.07-.16-.29-.82.06-1.71 0 0 .55-.18 1.8.66a6.24 6.24 0 0 1 3.28 0c1.25-.84 1.8-.66 1.8-.66.35.89.13 1.55.06 1.71.42.45.67 1.03.67 1.74 0 2.49-1.52 3.04-2.96 3.2.23.2.44.6.44 1.21v1.8c0 .17.12.37.44.31A6.5 6.5 0 0 0 8 1.5Z" />
+        </svg>
+      </a>
+    </div>
+  </aside>
   <header class="absolute top-0 left-3 right-3 z-10 flex flex-row items-center h-12">
     <div class="flex flex-row items-center flex-1 min-w-0">
-      <img src="images/logo.png" alt="Noter" id="logo-header" class="max-w-[1.5rem] shrink-0" />
-      <h1 class="text-[1rem] mr-3">Noter</h1>
       <input type="text" id="filename" value="Untitled" placeholder="Filename" maxlength="50"
         class="flex-1 min-w-0 bg-transparent border-0 text-[1rem] text-[#7e827a] focus:outline-none" />
     </div>
-    <p id="lastSaved" class="absolute right-0 pointer-events-none empty:hidden"></p>
   </header>
   <div class="editor-container absolute inset-y-0 left-3 right-3">
     <textarea id="editor" placeholder="Start typing..."
       class="w-full h-full text-[1rem] leading-6 resize-none bg-transparent text-[#e3cda4] outline-none border-0 placeholder:text-[#7e827a]"></textarea>
     <div id="scrollThumb" class="custom-scrollbar-thumb"></div>
   </div>
-  <footer id="footer" data-open="false"
+  <footer id="footer"
     class="absolute bottom-0 left-5 right-5 mb-2 z-10 p-0 bg-transparent flex justify-end items-center text-[0.8rem] min-h-[2rem]">
     <div class="stats absolute left-0 bottom-0 flex items-center h-8 whitespace-nowrap">
       <button id="charCountBtn"
@@ -486,31 +618,19 @@
         0'00"
       </span>
     </div>
-    <nav id="actions" inert class="relative z-10 flex items-center whitespace-nowrap">
-      <div id="actionsInner" class="flex flex-none items-center h-8">
-        <button id="openFileBtn"
-          class="bg-transparent border-0 h-full px-3 cursor-pointer text-[#7e827a] transition ease-in-out duration-100 hover:text-[#e3cda4]">
-          Load
-        </button>
-        <span class="text-[#7e827a] opacity-40 select-none">|</span>
-        <button id="downloadFileBtn"
-          class="bg-transparent border-0 h-full px-3 cursor-pointer text-[#7e827a] transition ease-in-out duration-100 hover:text-[#e3cda4]">
-          Download
-        </button>
-        <span class="text-[#7e827a] opacity-40 select-none">|</span>
-        <button id="newFileBtn"
-          class="bg-transparent border-0 h-full px-3 cursor-pointer text-[#7e827a] transition ease-in-out duration-100 hover:text-[#e3cda4]">
-          New
-        </button>
-        <span class="text-[#7e827a] opacity-40 select-none">|</span>
-        <a href="https://github.com/GuiFrantz/noter" target="_blank" rel="noopener noreferrer"
-          class="no-underline cursor-pointer h-full px-3 flex items-center text-[#7e827a] transition ease-in-out duration-100 hover:text-[#e3cda4]">
-          Gui Frantz
-        </a>
-      </div>
-    </nav>
-    <button id="menuBtn" type="button" aria-label="Actions" aria-expanded="false" aria-controls="actions"
-      class="bg-transparent border-0 h-8 pl-3 pr-0 cursor-pointer text-[#7e827a] tracking-widest select-none transition ease-in-out duration-100 hover:text-[#e3cda4] focus-visible:text-[#e3cda4] focus:outline-none">•••</button>
+    <div id="lastSaved" data-saved="false" data-saving="false" class="relative z-10 h-8 flex items-center pointer-events-none text-[#7e827a]">
+      <svg id="savingIcon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-label="Saving"
+        class="hidden">
+        <path d="M3 2.5h7.5L13.5 5.5v8a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1Z" />
+        <path d="M5.5 2.5v3h4v-3" />
+        <path d="M5 13.5v-4h6v4" />
+      </svg>
+      <svg id="savedIcon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-label="Saved"
+        class="hidden text-[#7e827a]">
+        <circle cx="8" cy="8" r="6" />
+        <path d="M5.5 8.2 7.2 9.9 10.5 6.3" />
+      </svg>
+    </div>
   </footer>
 
   <script src="script.js"></script>
